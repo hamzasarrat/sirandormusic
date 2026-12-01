@@ -1,0 +1,63 @@
+# Ogni push su main: test, IPA non firmato, release v1.0.N con Wakeify.ipa, sorgente SideStore aggiornata
+# (ramo `sidestore`) ed esito leggibile sul ramo `ci-results`. Repo pubblico: i Mac di GitHub Actions sono gratis.
+name: build
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 40
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache pacchetti Swift
+        uses: actions/cache@v4
+        with:
+          path: |
+            build/SourcePackages
+            WakeCore/.build
+          key: spm-${{ hashFiles('project.yml', 'WakeCore/Package.swift') }}
+
+      - name: Test e build
+        run: bash scripts/ci_build.sh
+
+      - name: Pubblica esito
+        if: always()
+        run: |
+          touch build.log
+          bash scripts/publish_results.sh "$(cat outcome 2>/dev/null || echo failure)" build.log test-results
+
+      - name: Release e sorgente SideStore
+        run: |
+          [ "$(cat outcome)" = success ] || { echo "build non riuscita, vedi il ramo ci-results"; exit 1; }
+          N=$GITHUB_RUN_NUMBER
+          gh release create "v1.0.$N" Wakeify.ipa --target "$GITHUB_SHA" \
+            --title "Wakeify 1.0.$N" \
+            --notes "Build automatica del commit $GITHUB_SHA. Si installa e si aggiorna da SideStore."
+          # tieni solo le ultime 5 release
+          gh release list --limit 100 --json tagName --jq '.[5:][].tagName' | while read -r t; do
+            gh release delete "$t" --yes --cleanup-tag || true
+          done
+          OUT=$(mktemp -d)
+          python3 scripts/make_source.py "$N" Wakeify.ipa "$OUT/source.json"
+          cp Wakeify/Assets.xcassets/AppIcon.appiconset/icon-1024.png "$OUT/icon.png"
+          cd "$OUT"
+          git init -q && git checkout -q -b sidestore
+          git add source.json icon.png
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Sorgente SideStore 1.0.$N"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" sidestore
