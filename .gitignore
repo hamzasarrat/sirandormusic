@@ -1,0 +1,10 @@
+Wakeify.xcodeproj/
+build/
+Payload/
+*.ipa
+WakeCore/.build/
+Wakeify/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+outcome
+build.log
+test-results/
+.DS_Store
