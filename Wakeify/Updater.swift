@@ -42,7 +42,7 @@ enum Updater {
     }
 
     @MainActor
-    private static func open(_ s: String, done: @escaping (Bool) -> Void) {
+    private static func open(_ s: String, done: @escaping (Bool) -> Void = { _ in }) {
         guard let url = URL(string: s) else { return done(false) }
         UIApplication.shared.open(url, options: [:], completionHandler: done)
     }
