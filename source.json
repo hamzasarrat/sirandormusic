@@ -1,0 +1,35 @@
+{
+  "name": "SirAndorMusic (privata)",
+  "identifier": "io.github.hamzasarrat.sirandormusic.source",
+  "subtitle": "Sveglia con una canzone a caso dalla tua playlist Spotify",
+  "iconURL": "https://raw.githubusercontent.com/hamzasarrat/sirandormusic/sidestore/icon.png",
+  "tintColor": "#FF8A4C",
+  "apps": [
+    {
+      "name": "SirAndorMusic",
+      "bundleIdentifier": "io.github.hamzasarrat.sirandormusic",
+      "developerName": "SirAndor",
+      "subtitle": "Sveglia Spotify",
+      "localizedDescription": "Ogni mattina una canzone a caso dalla tua playlist Spotify.",
+      "iconURL": "https://raw.githubusercontent.com/hamzasarrat/sirandormusic/sidestore/icon.png",
+      "tintColor": "#FF8A4C",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "1.0.26",
+          "buildVersion": "26",
+          "date": "2026-12-02T20:10:13Z",
+          "localizedDescription": "Build automatica 1.0.26",
+          "downloadURL": "https://github.com/hamzasarrat/sirandormusic/releases/download/v1.0.26/SirAndorMusic.ipa",
+          "size": 443604,
+          "minOSVersion": "26.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    }
+  ],
+  "news": []
+}
