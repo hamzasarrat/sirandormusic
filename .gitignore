@@ -1,9 +1,9 @@
-Wakeify.xcodeproj/
+SirAndorMusic.xcodeproj/
 build/
 Payload/
 *.ipa
 WakeCore/.build/
-Wakeify/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+SirAndorMusic/Assets.xcassets/AppIcon.appiconset/icon-1024.png
 outcome
 build.log
 test-results/

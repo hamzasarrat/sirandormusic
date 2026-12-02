@@ -7,7 +7,7 @@ import os
 import sys
 
 build, ipa, out = sys.argv[1], sys.argv[2], sys.argv[3]
-repo = os.environ.get("GITHUB_REPOSITORY", "hamzasarrat/wakeify-ios")
+repo = os.environ.get("GITHUB_REPOSITORY", "hamzasarrat/sirandormusic")
 raw = f"https://raw.githubusercontent.com/{repo}/sidestore"
 version = f"1.0.{build}"
 
@@ -33,7 +33,7 @@ source = {
                     "buildVersion": build,
                     "date": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                     "localizedDescription": f"Build automatica {version}",
-                    "downloadURL": f"https://github.com/{repo}/releases/download/v{version}/Wakeify.ipa",
+                    "downloadURL": f"https://github.com/{repo}/releases/download/v{version}/SirAndorMusic.ipa",
                     "size": os.path.getsize(ipa),
                     "minOSVersion": "26.0",
                 }

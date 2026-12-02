@@ -1,5 +1,5 @@
 # Progetto Xcode generato con XcodeGen (`xcodegen generate`) dalla CI: il .xcodeproj non sta nel repo.
-name: Wakeify
+name: SirAndorMusic
 options:
   bundleIdPrefix: io.github.hamzasarrat
   deploymentTarget:
@@ -11,19 +11,19 @@ packages:
   WakeCore:
     path: WakeCore
 targets:
-  Wakeify:
+  SirAndorMusic:
     type: application
     platform: iOS
     sources:
-      - path: Wakeify
+      - path: SirAndorMusic
     dependencies:
       - package: SpotifyiOS
       - package: WakeCore
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.hamzasarrat.sirandormusic
-        PRODUCT_NAME: Wakeify
-        INFOPLIST_FILE: Wakeify/Info.plist
+        PRODUCT_NAME: SirAndorMusic
+        INFOPLIST_FILE: SirAndorMusic/Info.plist
         GENERATE_INFOPLIST_FILE: NO
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1"
