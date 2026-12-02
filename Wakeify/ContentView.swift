@@ -42,7 +42,7 @@ struct ContentView: View {
                             Label("Consenti le sveglie", systemImage: "alarm")
                         }
                     } footer: {
-                        Text("Senza questo permesso le sveglie non suonano. Se l'hai negato: Impostazioni › Wakeify › Sveglie.")
+                        Text("Senza questo permesso le sveglie non suonano. Se l'hai negato: Impostazioni › SirAndorMusic › Sveglie.")
                     }
                 }
 
@@ -75,7 +75,7 @@ struct ContentView: View {
                     }
                 }
             }
-            .navigationTitle("Wakeify")
+            .navigationTitle("SirAndorMusic")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button { showSetup = true } label: { Image(systemName: "gearshape") }
@@ -92,7 +92,7 @@ struct ContentView: View {
             }
             .sheet(isPresented: $showSetup) { SetupView() }
             .fullScreenCover(isPresented: $showNight) { NightView() }
-            .alert("Wakeify", isPresented: Binding(get: { state.message != nil }, set: { if !$0 { state.message = nil } })) {
+            .alert("SirAndorMusic", isPresented: Binding(get: { state.message != nil }, set: { if !$0 { state.message = nil } })) {
                 Button("OK", role: .cancel) {}
             } message: {
                 Text(state.message ?? "")

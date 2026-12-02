@@ -109,7 +109,7 @@ struct SetupView: View {
         defer { busy = false }
         do {
             let request = auth.loginRequest(clientID: state.clientID)
-            let callback = try await webAuth.authenticate(using: request.url, callbackURLScheme: "wakeify")
+            let callback = try await webAuth.authenticate(using: request.url, callbackURLScheme: "sirandormusic")
             try await auth.finishLogin(callback: callback, request: request, clientID: state.clientID)
             error = nil
             await state.refreshStalePlaylists()
