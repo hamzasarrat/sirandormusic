@@ -1,6 +1,6 @@
 # SirAndorMusic (iPhone)
 
-App privata per iPhone (iOS 26+) ispirata a Wakeify (nome cambiato perché Wakeify è un'app esistente): una sveglia che ogni mattina sceglie **una canzone a caso**
+App privata per iPhone (iOS 26+): una sveglia che ogni mattina sceglie **una canzone a caso**
 da una playlist Spotify. Nessun account dell'app: solo il login Spotify per leggere le playlist.
 
 ## Come funziona
@@ -17,15 +17,13 @@ da una playlist Spotify. Nessun account dell'app: solo il login Spotify per legg
 - **Prova adesso** nella modifica della sveglia, ed **Estrai un'altra canzone** se quella uscita non piace.
 
 La logica pura (estrazione, orari, lettura delle risposte Spotify, versioni) è nel pacchetto `WakeCore`,
-provato con `swift test`. L'app è in `Wakeify/` (SwiftUI), il progetto Xcode si genera da `project.yml` con XcodeGen.
+provato con `swift test`. L'app è in `SirAndorMusic/` (SwiftUI), il progetto Xcode si genera da `project.yml` con XcodeGen.
 L'icona è disegnata da `scripts/make_icon.py` durante la build.
 
 ## Build e aggiornamenti
 
-Nel codice e nel repo restano i nomi interni `Wakeify`/`wakeify-ios`; il nome visibile è SirAndorMusic.
-
 Ogni push su `main` fa partire GitHub Actions su un Mac (`macos-26`, gratis perché il repo è pubblico):
-test di WakeCore, IPA non firmato, release `v1.0.N` con `Wakeify.ipa` (restano le ultime 5),
+test di WakeCore, IPA non firmato, release `v1.0.N` con `SirAndorMusic.ipa` (restano le ultime 5),
 sorgente SideStore aggiornata sul ramo `sidestore` (`source.json`) ed esito leggibile sul ramo `ci-results`
 (`result.md`). L'app controlla l'ultima release a ogni apertura e propone di aggiornare da SideStore.
 
@@ -41,13 +39,13 @@ Nel repo non ci sono segreti: il Client ID Spotify si incolla nell'app.
 4. Sull'iPhone: Impostazioni › Privacy e sicurezza › **Modalità sviluppatore** › attiva e riavvia;
    poi Impostazioni › Generali › VPN e gestione dispositivi › fidati del profilo con la sua email.
 5. Apri SideStore con LocalDevVPN connessa › *Sources* › **+** › incolla
-   `https://raw.githubusercontent.com/hamzasarrat/wakeify-ios/sidestore/source.json` › installa **SirAndorMusic**.
+   `https://raw.githubusercontent.com/hamzasarrat/sirandormusic/sidestore/source.json` › installa **SirAndorMusic**.
 
 Con l'Apple ID gratuito le app durano 7 giorni: SideStore le rinnova da solo in background se LocalDevVPN
 resta accesa (oppure apri SideStore › My Apps e tocca il contatore dei giorni). Gli aggiornamenti di SirAndorMusic
 compaiono in SideStore; l'app stessa mostra un avviso quando ce n'è uno.
 
-**Senza SideStore:** si può installare direttamente dal PC con iloader (importa IPA) scaricando `Wakeify.ipa`
+**Senza SideStore:** si può installare direttamente dal PC con iloader (importa IPA) scaricando `SirAndorMusic.ipa`
 dall'ultima release. Rinnovo ogni 7 giorni e aggiornamenti vanno rifatti da iloader col telefono collegato.
 
 ## Collegare Spotify (una volta sola)
