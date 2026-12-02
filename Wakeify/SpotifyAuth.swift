@@ -7,7 +7,7 @@ import Security
 @MainActor
 final class SpotifyAuth: ObservableObject {
     static let shared = SpotifyAuth()
-    static let redirectURI = "wakeify://callback"
+    static let redirectURI = "sirandormusic://callback"
     static let scopes = "playlist-read-private playlist-read-collaborative user-read-private"
 
     @Published private(set) var isLoggedIn: Bool

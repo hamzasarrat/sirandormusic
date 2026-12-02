@@ -12,15 +12,15 @@ raw = f"https://raw.githubusercontent.com/{repo}/sidestore"
 version = f"1.0.{build}"
 
 source = {
-    "name": "Wakeify (privata)",
-    "identifier": "io.github.hamzasarrat.wakeify.source",
+    "name": "SirAndorMusic (privata)",
+    "identifier": "io.github.hamzasarrat.sirandormusic.source",
     "subtitle": "Sveglia con una canzone a caso dalla tua playlist Spotify",
     "iconURL": f"{raw}/icon.png",
     "tintColor": "#FF8A4C",
     "apps": [
         {
-            "name": "Wakeify",
-            "bundleIdentifier": "io.github.hamzasarrat.wakeify",
+            "name": "SirAndorMusic",
+            "bundleIdentifier": "io.github.hamzasarrat.sirandormusic",
             "developerName": "SirAndor",
             "subtitle": "Sveglia Spotify",
             "localizedDescription": "Ogni mattina una canzone a caso dalla tua playlist Spotify.",

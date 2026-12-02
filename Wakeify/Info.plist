@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>it</string>
 	<key>CFBundleDisplayName</key>
-	<string>Wakeify</string>
+	<string>SirAndorMusic</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -13,7 +13,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>$(PRODUCT_NAME)</string>
+	<string>SirAndorMusic</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -24,10 +24,10 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>io.github.hamzasarrat.wakeify</string>
+			<string>io.github.hamzasarrat.sirandormusic</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>wakeify</string>
+				<string>sirandormusic</string>
 			</array>
 		</dict>
 	</array>
@@ -39,7 +39,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSAlarmKitUsageDescription</key>
-	<string>Wakeify usa le sveglie di sistema per svegliarti all'ora scelta, anche con il silenzioso attivo.</string>
+	<string>SirAndorMusic usa le sveglie di sistema per svegliarti all'ora scelta, anche con il silenzioso attivo.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

@@ -21,7 +21,7 @@ targets:
       - package: WakeCore
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: io.github.hamzasarrat.wakeify
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.hamzasarrat.sirandormusic
         PRODUCT_NAME: Wakeify
         INFOPLIST_FILE: Wakeify/Info.plist
         GENERATE_INFOPLIST_FILE: NO
